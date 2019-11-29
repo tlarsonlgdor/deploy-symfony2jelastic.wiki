@@ -2,57 +2,61 @@
 
 Set up Windows Subsystem for Linux (WSL) using one of the numerous online instructions. For example, [see here](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/).
 
-Instructions below generally assume Ubuntu was the OS loaded. Other systems will be similar.
+_Note: Instructions below generally assume Ubuntu was the OS loaded. Other systems will be similar._
 
 ## Moving around Linux/Windows File System
 
 You can access files between the two systems (they use the same file system). Here are techniques to move around between the two systems.
 
-* If you load Ubuntu from the store, relative to the windows file system, Linux file root will be located at: C:\Users\my_linux_username\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_########\LocalState\rootfs
+* If you load Ubuntu from the store, relative to the windows file system, the Linux file system root will be located at: C:\Users\my_linux_username\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_########\LocalState\rootfs
 
-* If you are in the Ubuntu bash in your root directory, you can get to the windows drives using: `cd /mnt` or Windows User files using `cd /mnt/c/Users/windows_user`. To get back to the Linux home user directory `cd /home/linux_username`, `cd ~`, or just `cd`. To get back to the root, keep typing `cd ..` till you get there or type `cd /`.
+* If you are in the Ubuntu bash, the windows files system is mapped to `/mnt`. Therefore, you can get to the windows drives using `cd /mnt` and Windows User files using `cd /mnt/c/Users/windows_user`. To get back to the Linux home user directory `cd /home/linux_username`, `cd ~`, or just `cd`. To get back to the root, keep typing `cd ..` till you get there or type `cd /`.
 
-* In Windows shell, type `wsl` and hit return. It will automatically start up Linux for the folder you were currently in. You can generally run linux commands in the windows shell. However, it may throw file access errors. It is probably better to use the Ubuntu shell for linux.
+* In Windows shell, type `wsl` and hit return. It will automatically start up Linux for the folder you were currently in. You can generally run linux commands in the windows shell. However, it may throw file access errors (see next section).
 
-3. Windows files meta data and Linux files meta data do not play well together. If you are getting permission errors in windows command console when operating in Linux, this is probably the problem. If you can't see or access a file in Linux, this is probably the problem. Some methods to avoid this issue:
+## Windows/Linux Tile System Issues
 
-* Generally, use Linux programs to modify linux files and window programs to modify windows files.
-* Use Linux shell to copy/move files to Linux instead of Windows command line or windows program. 
-* You can use a windows program to modify a file (i.e., you _can_ use Windows Explorer to move a file). However, you won't be able to see the file in Linux bash. Therefore, after doing so, you can try running these commands:
+Windows files meta data and Linux files meta data do not play well together. If you are getting permission errors in windows command console when operating in Linux, this is probably the problem. If you can't see or access a file in Linux, this is probably the problem. Some methods to avoid this issue:
+
+* Generally, use Linux programs to modify Linux files and Windows programs to modify Windows files.
+* If you want to move a file from Windows to Linux, use Linux shell (Ubuntu bash) to copy/move files to Linux instead of the Windows command line or a Windows program to do the moving. 
+* You _can_ use a windows program to modify a file (i.e., you _can_ use Windows Explorer to move a file). However, you won't be able to see the file in Linux bash right after the move. Therefore, after doing the move, in the extreme, you can try running these commands:
 ```
 sudo umount /mnt/c
 sudo mount -t drvfs C: /mnt/c -o metadata
 ```
-But that seems extreme! You can also restart the WSL service. To restart the service, exit out of Ubuntu bash, goto windows services gui and restart LxssManager. Go back into Bash and you should see the file.
+However, restarting the WSL service will rebuild the meta data or make the files visible. To restart the service, exit out of Ubuntu bash, goto windows services gui and restart LxssManager. Go back into Bash and you should see the file. If you still have access issues, try copying and moving the file using the Linux bash.
 
-* Some websites claim that these issues only apply to files that exist in under the Linux root and that you should save your Linux files in your Windows directory. However, I haven't tested that.
+* Some websites claim that these issues only apply to files that exist in under the Linux root and that you should save your Linux files in your Windows directory. However, this writer hasn't tested that.
 
 ## BUILD YOUR SYMFONY ENVIRONMENT IN LINUX
 
-1. Create a projects folder under your home dir: `/home/my_linux_username`
+Create a projects folder under your home dir: `/home/linux_username`
 
-2. To run symfony projects in this Ubuntu/Linux environment, You'll need to install php first, then composer.
+### Install PHP
 
-3. Then to load php into the Linux environment:
+To load PHP into the Linux environment using Ubuntu, using Ubuntu bash:
 
  ```
 sudo apt-get update && sudo apt-get upgrade
 sudo add-apt-repository ppa:ondrej/php
 sudo apt-get install php-fpm php-mysql php-cli php-curl php-mbstring php-mcrypt php-xml php-zip php-intl curl git unzip php-cli
 ```
-(The php extensions need to added as necessary to run the symfony environment. Some extensions may need to have version specified.)
+(The php extensions need to added as necessary to run the symfony environment. Some extensions may need to have a version specified. Find the highest version available.)
 
-1. check if php installed: php -v
----------------------------------------------------------
-To install composer:
+Check if php installed globally: `php -v`
 
-cd ~ 
-curl -sS https://getcomposer.org/installer -o composer-setup.php 
-sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+### Install Composer
 
-test with composer -v
---------------------------------------------
-git needs to be installed so check with: git --version
+`cd ~ `
+`curl -sS https://getcomposer.org/installer -o composer-setup.php `
+`sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer`
+
+Check if composer installed globally: `composer -v`
+
+### Install git
+Git needs to be installed so check if it already is using: `git --version`
 if it isn't, install using apt
 
-Then git clone your project into your projects folder and run composer install. If you are using webpack encore, make sure nodejs is installed and run the proper encore build command for Symfony.
+### Clone your Symfony Project and Install
+Go to your projects folder and git clone your project into your projects folder and run `composer install --dev`. If you are using webpack encore, make sure nodejs is installed and run the proper encore build command.

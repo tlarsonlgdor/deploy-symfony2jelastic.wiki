@@ -10,7 +10,7 @@ Note: EasyDeployBundle does not handle deploys from local Windows operating syst
 ```
 composer require symfony/apache-pack
 ```
-an .htaccess file will be added to your project's public folder during this run. **You must rename this file to simple htaccess (without the dot)** so that is not hidden and will be copied normally during the deploy process. The deployer will make it hidden again. 
+An .htaccess file will be added to your project's public folder during this run. **You must rename this file to simple htaccess (without the dot)** so that is not hidden and will be copied normally during the deploy process. The deployer will make it hidden again. 
 
 4. **Environment Variables:** Follow proper .env folder guidelines as indicated [here](https://symfony.com/doc/current/components/dotenv.html). This deploy will automatically run the `composer dump-env prod --no-interaction` command after deployment Don't put sensitive variables in this folder. Instead, add custom environment variables for sensitive information to Jelastic's environment  as instructed [here](https://docs.jelastic.com/custom-environment-variables). 
 

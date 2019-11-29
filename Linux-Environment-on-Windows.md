@@ -1,18 +1,18 @@
-# Set up a Linux environment on Windows and then rebuild your symfony project in that environment
-
 ## SET UP LINUX ENVIRONMENT ON WINDOWS
 
-1. Set up Windows Subsystem for Linux (WSL) using one of the numerous online instructions. For example, [see here](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/).
+Set up Windows Subsystem for Linux (WSL) using one of the numerous online instructions. For example, [see here](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/).
 
 Instructions below generally assume Ubuntu was the OS loaded. Other systems will be similar.
 
-2. The WSL to Windows file system is weird. You can access files between the two systems (they use the same file system). Here are techniques to move around between the two systems.
+## Moving around Linux/Windows File System
 
-    a. If you load Ubuntu from the store, its system is located at: C:\Users\my_linux_username\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_########\LocalState\rootfs\home\my_linux_username
+You can access files between the two systems (they use the same file system). Here are techniques to move around between the two systems.
 
-    b. If you are in the Ubuntu bash in your root directory, you can get to the windows drives using: `cd /mnt` or Windows User files using `cd /mnt/c/Users/me_the_user`. To get back to the Linux home user directory `cd /home/mylinuxusername` or simply `cd ~`.
+* If you load Ubuntu from the store, relative to the windows file system, Linux file root will be located at: C:\Users\my_linux_username\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_########\LocalState\rootfs
 
-    c. In Windows shell, type `wsl` and hit return. It will automatically start up Linux for the folder you were currently in. You can generally run linux commands in the windows shell. However, it may throw all kinds of access errors. It is probably better to use the Ubuntu shell for linux and keep linux programs and files separate from windows programs and files.
+* If you are in the Ubuntu bash in your root directory, you can get to the windows drives using: `cd /mnt` or Windows User files using `cd /mnt/c/Users/windows_user`. To get back to the Linux home user directory `cd /home/linux_username`, `cd ~`, or just `cd`. To get back to the root, keep typing `cd ..` till you get there or type `cd /`.
+
+* In Windows shell, type `wsl` and hit return. It will automatically start up Linux for the folder you were currently in. You can generally run linux commands in the windows shell. However, it may throw file access errors. It is probably better to use the Ubuntu shell for linux.
 
 3. Windows files meta data and Linux files meta data do not play well together. If you are getting permission errors in windows command console when operating in Linux, this is probably the problem. If you can't see or access a file in Linux, this is probably the problem. Some methods to avoid this issue:
 

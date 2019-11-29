@@ -18,7 +18,8 @@ An .htaccess file will be added to your project's public folder during this run.
 
 6. **Configure Apache httd.conf file:** You need to modify Apache's httd.conf file using the instructions [here](https://docs.jelastic.com/name-based-apache-virtual-host). For this deployer, the Virtual Host will look something like:
 
-```<VirtualHost *:80>
+```
+<VirtualHost *:80>
 
     # WEBSOCKETS SUPPORT
     # Read Jelastic documentaion for more detailed steps how to configure that.

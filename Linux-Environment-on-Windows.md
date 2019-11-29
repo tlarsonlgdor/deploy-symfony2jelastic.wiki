@@ -60,3 +60,9 @@ if it isn't, install using apt
 
 ### Clone your Symfony Project and Install
 Go to your projects folder and git clone your project into your projects folder and run `composer install --dev`. If you are using webpack encore, make sure nodejs is installed and run the proper encore build command.
+
+### Add SSH keys to your Linux/Ubuntu environment
+See 
+
+### Deploying the Project Using the Windows Subsystem for Linux
+You treat the Symfony project you installed in the Windows Subsystem for Linux as a Project installed on another computer. After installing the EasyDeployPackage and adding the Deploy file from this repository, you deploy from your windows development environment by pushing all your changes to your repository, then pull them to your Windows Subsystem for Linux environment, and then run the deploy from the Linux/Ubuntu bash. You can also move your development environment completely to the WSL so you don't have to manage two different environments...

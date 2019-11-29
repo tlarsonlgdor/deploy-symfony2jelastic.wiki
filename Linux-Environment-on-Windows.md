@@ -14,7 +14,7 @@ You can access files between the two systems (they use the same file system). He
 
 * In Windows shell, type `wsl` and hit return. It will automatically start up Linux for the folder you were currently in. You can generally run linux commands in the windows shell. However, it may throw file access errors (see next section).
 
-## Windows/Linux Tile System Issues
+## Windows/Linux File System Issues
 
 Windows files meta data and Linux files meta data do not play well together. If you are getting permission errors in windows command console when operating in Linux, this is probably the problem. If you can't see or access a file in Linux, this is probably the problem. Some methods to avoid this issue:
 

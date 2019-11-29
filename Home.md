@@ -14,7 +14,7 @@ an .htaccess file will be added to your project's public folder during this run.
 
 4. **Environment Variables:** Follow proper .env folder guidelines as indicated [here](https://symfony.com/doc/current/components/dotenv.html). This deploy will automatically run the `composer dump-env prod --no-interaction` command after deployment Don't put sensitive variables in this folder. Instead, add custom environment variables for sensitive information to Jelastic's environment  as instructed [here](https://docs.jelastic.com/custom-environment-variables). 
 
-5. **Webpack Encore:** If you use Webpack Encore and need to do a production build for the deploy, follow the instructions here. You will also need to install rsync. rsync comes globally installed with many Linux systems.
+5. **Webpack Encore:** If you use Webpack Encore and need to do a production build for the deploy, follow the instructions [here](https://github.com/tlarsonlgdor/deploy-symfony2jelastic/wiki/Webpack-Encore-Setup#webpack-encore). You will also need to install rsync. rsync comes globally installed with many Linux systems.
 
 6. **Configure Apache httd.conf file:** You need to modify Apache's httd.conf file using the instructions [here](https://docs.jelastic.com/name-based-apache-virtual-host). For this deployer, the Virtual Host will look something like:
 

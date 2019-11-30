@@ -44,7 +44,7 @@ An .htaccess file will be added to your project's public folder during this run.
 
 </VirtualHost>
 ```
-When SSL is turned on and using Let's Encrypt, redirect all traffic to https using the below virtual hosts:
+When SSL is turned on and using Let's Encrypt, redirect all traffic to https using the below virtual hosts instead of the above:
 ```
 <VirtualHost *:80>
     ServerName your_domain.com

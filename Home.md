@@ -44,4 +44,45 @@ An .htaccess file will be added to your project's public folder during this run.
 
 </VirtualHost>
 ```
+When SSL is turned on and using Let's Encrypt, redirect all traffic to https using the below virtual hosts:
+```
+<VirtualHost *:80>
+    ServerName your_domain.com
+    Redirect permanent / https://your_domain.com/
+    DocumentRoot /var/www/webroot/current/public
+   
+    <Directory /var/www/webroot/current/public>
+        # enable the .htaccess rewrites
+        AllowOverride All
+        Require all granted
+        Allow from All
+    </Directory>
+    ErrorLog /var/www/webroot/apachelogs/project_error.log
+    CustomLog /var/www/webroot/apachelogs/project_access.log combined
+</VirtualHost>
 
+<VirtualHost _default_:443>
+
+    # WEBSOCKETS SUPPORT
+    # Read Jelastic documentaion for more detailed steps how to configure that.
+    #<Location /ws>
+    #    ProxyPass ws://127.0.0.1:<PORT>
+    #    ProxyPassReverse ws://127.0.0.1:<PORT>
+    #</Location>
+   
+    ServerAdmin webmaster@domain.com
+    DocumentRoot /var/www/webroot/current/public
+    ServerName secure.your_domain.com
+    ServerAlias *
+    
+    <Directory /var/www/webroot/current/public>
+        # enable the .htaccess rewrites
+        AllowOverride All
+        Require all granted
+        Allow from All
+    </Directory>
+    ErrorLog /var/www/webroot/apachelogs/project_error.log
+    CustomLog /var/www/webroot/apachelogs/project_access.log combined
+
+</VirtualHost>
+```

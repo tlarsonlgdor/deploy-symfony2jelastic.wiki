@@ -26,6 +26,8 @@ sudo umount /mnt/c
 sudo mount -t drvfs C: /mnt/c -o metadata
 ```
 However, restarting the WSL service will rebuild the meta data or make the files visible. To restart the service, exit out of Ubuntu bash, goto windows services gui and restart LxssManager. Go back into Bash and you should see the file. If you still have access issues, try copying and moving the file using the Linux bash.
+* Another technique you can employ is to do a copy and paste of the file in Linux bash after the move. This will fix the issue sometimes.
+* Finally, using linux's chown and/or chmod commands might fix problems with access. Sometimes this is actually an issue with Linux/Ubuntu root versus linux_user permissions rather than windows/Linux file metadata issues. 
 
 * Some websites claim that these issues only apply to files that exist in under the Linux root and that you should save your Linux files in your Windows directory. However, this writer hasn't tested that.
 

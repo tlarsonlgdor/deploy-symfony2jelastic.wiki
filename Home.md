@@ -86,3 +86,5 @@ When SSL is turned on and using Let's Encrypt, redirect all traffic to https usi
 
 </VirtualHost>
 ```
+
+7. See all the deploy options at the [easy-deploy-bundle](https://github.com/EasyCorp/easy-deploy-bundle) site. For example, you can use `php bin/console deploy -v` to get logging info in terminal, which is nice for keeping track of deployment progress.

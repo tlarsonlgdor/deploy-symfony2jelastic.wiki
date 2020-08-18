@@ -1,6 +1,6 @@
 ## SET UP LINUX ENVIRONMENT ON WINDOWS
 
-Set up Windows Subsystem for Linux (WSL) using one of the numerous online instructions. For example, [see here](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/).
+Set up Windows Subsystem for Linux (WSL) using one of the numerous online instructions. For example, [see here](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
 
 _Note: Instructions below generally assume Ubuntu was the OS loaded. Other systems will be similar._
 

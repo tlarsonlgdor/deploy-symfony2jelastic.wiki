@@ -64,7 +64,7 @@ if it isn't, install using apt
 Go to your projects folder and git clone your project into your projects folder and run `composer install --dev`. If you are using webpack encore, make sure nodejs is installed and run the proper encore build command.
 
 ### Add SSH keys to your Linux/Ubuntu environment
-See 
+See [here](https://github.com/tlarsonlgdor/deploy-symfony2jelastic/wiki/SSH-into-Jelastic)
 
 ### Deploying the Project Using the Windows Subsystem for Linux
 You treat the Symfony project you installed in the Windows Subsystem for Linux (WSL) as a project installed on another computer. After installing the EasyDeployPackage and adding the Deploy file from this repository to your project and configuring it, you deploy from your windows development environment by pushing all your changes to your repository, then pull them to your Windows Subsystem for Linux environment, and then run the deploy from the WSL's Linux/Ubuntu bash. You can also move your development environment completely to the WSL so you don't have to manage two different environments...

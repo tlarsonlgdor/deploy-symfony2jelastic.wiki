@@ -16,7 +16,7 @@ An .htaccess file will be added to your project's public folder during this run.
 
 5. **Webpack Encore:** If you use Webpack Encore and need to do a production build for the deploy, follow the instructions [here](https://github.com/tlarsonlgdor/deploy-symfony2jelastic/wiki/Webpack-Encore-Setup#webpack-encore). You will also need to install rsync. rsync comes globally installed with many Linux systems.
 
-6. **Configure Apache httd.conf file:** You need to modify Apache's httd.conf file using the instructions [here](https://docs.jelastic.com/name-based-apache-virtual-host). For this deployer, the Virtual Host will look something like:
+6. **Configure Apache httpd.conf file:** You need to modify Apache's httpd.conf file using the instructions [here](https://docs.jelastic.com/name-based-apache-virtual-host). For this deployer, the Virtual Host will look something like:
 
 ```
 <VirtualHost *:80>
@@ -72,7 +72,7 @@ When SSL is turned on and using Let's Encrypt, redirect all traffic to https usi
    
     ServerAdmin webmaster@domain.com
     DocumentRoot /var/www/webroot/current/public
-    ServerName secure.your_domain.com
+    ServerName your_domain.com
     ServerAlias *
     
     <Directory /var/www/webroot/current/public>
